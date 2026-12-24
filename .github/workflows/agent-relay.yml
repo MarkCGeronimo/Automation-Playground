@@ -1,0 +1,46 @@
+name: Agent relay
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Owner's open PR number
+        required: true
+        type: string
+      task:
+        description: Scratchpad filename without .md
+        required: true
+        type: string
+      files:
+        description: Existing text files for review and edits (comma separated)
+        required: true
+        type: string
+      preview:
+        description: Validate inputs only, without API calls or pushes
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: agent-relay-${{ inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+      - run: python3 -I tools/relay.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          TASK: ${{ inputs.task }}
+          FILES: ${{ inputs.files }}
+          PREVIEW: ${{ inputs.preview }}
+          OPENAI_API_KEY: ${{ !inputs.preview && secrets.OPENAI_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ !inputs.preview && secrets.ANTHROPIC_API_KEY || '' }}
+          CODEX_MODEL: ${{ vars.CODEX_MODEL }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
