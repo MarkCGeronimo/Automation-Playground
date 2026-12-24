@@ -16,3 +16,9 @@ From the README: "write it myself first, then let AI review it. If I can't expla
 - My main PC runs Windows. Cloud sessions run on Ubuntu. Some exercises are about failures that only happen on one OS, so point out cross-platform differences instead of quietly working around them.
 - In cloud sessions, work on a branch and open a pull request. Never push to `main` directly.
 - This repo is public. Never commit secrets, `.env` files or Playwright auth/storageState files.
+
+## Shared work with Codex
+
+@AGENTS.md
+
+Read SCRATCHPAD.md on the current feature branch before continuing.
