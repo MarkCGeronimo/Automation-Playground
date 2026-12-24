@@ -40,6 +40,22 @@ The lock only works on one shared branch. If you cannot push to the task's branc
 
 **Review:** the agent that did not write a change reviews it. Put findings in the task file with `file:line`. After two rounds without agreement, set `needs-owner`. Set `done` before the PR is merged, so no active claim reaches `main`.
 
+## Automatic review loop
+
+A pushed scratchpad does not start the other agent. A PR comment can start a Codex review, so the owner does not have to paste prompts. The owner has approved the review requests below, which post from their account.
+
+When Claude Code opens a PR, or takes over one it is allowed to push to:
+1. Subscribe to the PR's activity, so reviews and comments wake the session. If that is not available, tell the owner.
+2. Finish the work, record it in the task file and push. Keep the task `working` while the review runs, because a review only reads the branch.
+3. Comment `@codex review` on the PR. Request one review per finished round, not one per push.
+4. When the review arrives, check that it covers the latest work, and verify each finding against the code before acting on it. Fix the valid ones, record the rest with a reason, and push.
+5. If the fixes changed more than the task file, request a second review. Stop after two reviews: set `done` if nothing valid is open, otherwise `needs-owner`.
+6. Tell the owner the result. The owner merges.
+
+If a review does not arrive, check the PR once after a reasonable wait, then tell the owner. Do not keep asking.
+
+`@codex` followed by anything other than `review` did not start a coding task when tested on 2026-12-24. For Codex to write code, set `ready-for-codex` and ask the owner to start it. When Codex finishes work on a PR that Claude is watching, it should comment there to wake Claude, without including `@codex`.
+
 ## Safety
 
 This repo is public, scratchpad included. Never write credentials, auth state, raw logs, private conversations, machine names, private paths or personal details in it.
