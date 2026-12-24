@@ -1,7 +1,7 @@
 # Automatic handoff test
 
-- Status: done
-- Owner: repository owner (merge decision only)
+- Status: working
+- Owner: claude (cross-device setup session)
 - Branch: claude/hopeful-hawking-0nfzvd
 - PR: #2
 
