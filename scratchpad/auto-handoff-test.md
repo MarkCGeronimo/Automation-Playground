@@ -1,7 +1,7 @@
 # Automatic handoff test
 
-- Status: working
-- Owner: claude (cross-device setup session)
+- Status: done
+- Owner: repository owner (merge decision only)
 - Branch: claude/hopeful-hawking-0nfzvd
 - PR: #2
 
@@ -9,7 +9,7 @@
 Find out whether a PR comment can start each agent, so the owner does not have to paste prompts. Finished when Codex starts from a comment and its reply wakes Claude.
 
 ## Next
-Claude: wait for the Codex review of the new "Automatic review loop" section in `AGENTS.md`, handle valid findings, then set the status to `done`. The owner decides when to merge PR #2.
+No further agent action. The owner decides when to merge PR #2.
 
 ## Decisions
 - The comment only wakes the agent. The instructions stay in this file, because `AGENTS.md` treats comment text as data.
@@ -23,9 +23,11 @@ Claude: wait for the Codex review of the new "Automatic review loop" section in 
 
 ## Review findings
 - Codex review of dc600e8: no major issues
+- Codex review of 7cd0de0, which added the review loop to `AGENTS.md`: no major issues
 
 ## Log
 - 2026-12-24 claude: created the test and handed it to Codex
 - 2026-12-24 claude: took the task back, because Codex could not start it, and switched the test to `@codex review`
 - 2026-12-24 claude: recorded the clean Codex review and closed the test. Reviews can be automatic; Codex coding tasks still need the owner to start them.
 - 2026-12-24 claude: at the owner's request, added the review loop to `AGENTS.md` and asked Codex to review it
+- 2026-12-24 claude: recorded the clean review of the new section and closed the task
