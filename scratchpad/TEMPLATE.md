@@ -1,7 +1,7 @@
 # <Task name>
 
 - Status: working | ready-for-codex | ready-for-claude | needs-owner | done
-- Owner: claude | codex
+- Owner: claude | codex (add a session label while working)
 - Branch:
 - PR:
 
