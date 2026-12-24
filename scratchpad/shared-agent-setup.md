@@ -1,7 +1,7 @@
 # Shared agent setup
 
-- Status: ready-for-codex
-- Owner: codex
+- Status: working
+- Owner: codex (round-two)
 - Branch: claude/hopeful-hawking-0nfzvd
 - PR: #2
 
