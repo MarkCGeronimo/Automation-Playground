@@ -1,7 +1,7 @@
 # Shared agent setup
 
-- Status: ready-for-claude
-- Owner: claude
+- Status: working
+- Owner: claude (cross-device setup session)
 - Branch: claude/hopeful-hawking-0nfzvd
 - PR: #2
 
