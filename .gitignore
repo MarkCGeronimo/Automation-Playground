@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Saved login state (storageState) holds session cookies: never commit it
+playwright/.auth/
+.auth/
+
+# Secrets
+.env
+.env.*
+!.env.example
