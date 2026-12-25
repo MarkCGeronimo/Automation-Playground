@@ -10,39 +10,7 @@ AUTOMATION STUDY PLAN – 3 WEEKS
 
 - have hands on experience 
 
- 1. Week 1: Playwright fundamentals
-     - Read your own playwright.config line by line: projects, baseURL, retries, workers, reporter and trace.
-     - Write 5–10 tests by hand. Use role-based locators, web-first assertions, one custom fixture (test.extend), one
-       page object, and a single login reused through storageState.
-     - You're done when you can explain how a test finds an element, how it waits, and why it failed.
-  2. Week 2: break CI on purpose, then fix it
-     - On a branch, cause each of these and fix it from the logs:
-       - a wrong Node version
-       - a missing secret
-       - a test that fails only on Windows
-       - a test that only passes in a certain order, so it breaks under parallel workers
-       - a job timeout
-       - an out-of-sync package-lock that makes npm ci fail
-     - Upload the trace when a run fails, and open it in Trace Viewer.
-     - You're done when you can look at a red build and tell within a couple of minutes whether the problem is the code,
-       the test or the setup.
-  3. Week 3: burn-in and quarantine
-     - Tag unstable tests with { tag: '@quarantine' }.
-     - The blocking job runs --grep-invert @quarantine. A separate non-blocking job runs --grep @quarantine with
-       continue-on-error: true.
-     - Add a burn-in job that runs new tests with --repeat-each=20 --retries=0.
-     - Write a deliberately flaky test. Watch burn-in catch it, quarantine it, fix the cause, and promote it back to the
-       blocking job.
-     - You're done when you can whiteboard the policy and show it running.
-
-  When you've finished, write it up in the repo's README. That gives you a real story you can defend ("I built a burn-in
-  and quarantine pipeline") and, once you're comfortable explaining it, a new resume bullet.
-
-  Resumes in the meantime: keep the Page Object Model, TeamCity and burn-in lines off QA resumes, or low on the page,
-  until you can hold up under a deep follow-up. Lead with your proven strengths instead. I've noted this so I flag those
-  lines on future builds.
-
-Goal: be able to explain and defend every automation, CI/CD and burn-in line on my resume.
+Goal: be able to explain and defend every automation, CI/CD and burn-in choice I make.
 Practice repo: Live Stream Chat Overlay (Playwright in 3 browsers, GitHub Actions on Windows, macOS and Linux).
 
 Ground rule: write it myself first, then let AI review it. If I can't explain a line, I don't keep it.
@@ -137,5 +105,3 @@ AFTER THE 3 WEEKS
 ----------------------------------------
 [ ] Write it up in the repo README: what I built, why, and one failure I debugged
 [ ] Do a mock technical interview on all three topics
-[ ] Only then add an automation or CI bullet to my resume, in words I can defend
-[ ] Until then, keep Page Object Model, TeamCity and burn-in off QA resumes or low on the page
