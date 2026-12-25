@@ -6,9 +6,18 @@ Shared rules for every AI agent in this repo. Codex loads this file by itself; C
 
 ## What you may do without asking
 
-Claude Code and Codex are both approved here. On a task the owner has given you, work through to an open pull request without routine check-ins: read, edit, install dependencies, run tests, commit, push a task branch, open or update its PR, review the other agent's work, and fix what the review finds.
+Claude Code and Codex are both approved here. On a task the owner has given you, work through to an open pull request without routine check-ins: read, edit, install dependencies, run tests, commit, push a task branch, open or update its PR, review the other agent's work, and fix what a review finds in agent work.
 
 If something is unclear, take the safest reasonable option, record it under Decisions in the task file and keep going.
+
+## Whose branch is it?
+
+Every PR shows the owner as its author, so go by the branch name:
+
+- **`claude/…` and `codex/…`** are agent branches. Agents may write there under the rules in this file.
+- **Every other name is the owner's**, usually a lesson or concept they are learning. Never push to it or open a PR that fixes it for them. Review it by explaining the problem and why it matters, unless they explicitly ask for code.
+
+Label every agent PR and issue `ai-maintenance`, and say in its description which agent wrote it.
 
 ## What stays with the owner
 
@@ -42,19 +51,35 @@ The lock only works on one shared branch. If you cannot push to the task's branc
 
 ## Automatic review loop
 
-A pushed scratchpad does not start the other agent. A PR comment can start a Codex review, so the owner does not have to paste prompts. The owner has approved the review requests below, which post from their account.
+Codex's automatic review setting starts reviews, so nobody has to ask for one. Comments made through the owner's GitHub connection appear under the owner's name, so agents must not speak there as if they were the owner:
 
-When Claude Code opens a PR, or takes over one it is allowed to push to:
-1. Subscribe to the PR's activity, so reviews and comments wake the session. If that is not available, tell the owner.
-2. Finish the work, record it in the task file and push. Keep the task `working` while the review runs, because a review only reads the branch.
-3. Comment `@codex review` on the PR. Request one review per finished round, not one per push.
-4. When the review arrives, check that it covers the latest work, and verify each finding against the code before acting on it. Fix the valid ones, record the rest with a reason, and push.
-5. If the fixes changed more than the task file, request a second review. Stop after two reviews: set `done` if nothing valid is open, otherwise `needs-owner`.
-6. Tell the owner the result. The owner merges.
+- Never comment `@codex`, approve a PR, or post progress updates from the owner's account. Put progress in the task file and the PR description.
+- Comment only if the owner asks for it, and say in the comment which agent wrote it.
 
-If a review does not arrive, check the PR once after a reasonable wait, then tell the owner. Do not keep asking.
+When Claude Code has work ready for review:
+1. Finish it before opening the PR. Set the task file to `done`, with `Next` saying it awaits the Codex review and the owner's merge, so a clean review needs no further commit.
+2. Open the PR and subscribe to its activity, so the review wakes the session. If that is not available, tell the owner.
+3. When the review arrives, check that it covers the latest commit, and verify each finding against the code before acting on it.
+4. If there are valid findings, fix them together and push once, because a push may start another review. Record rejected findings in the task file with a reason.
+5. Stop after two reviews. If something valid is still open, set `needs-owner`.
+6. Tell the owner the result in the session. The owner merges.
 
-`@codex` followed by anything other than `review` did not start a coding task when tested on 2026-12-24. For Codex to write code, set `ready-for-codex` and ask the owner to start it. When Codex finishes work on a PR that Claude is watching, it should comment there to wake Claude, without including `@codex`.
+If no review arrives, check the PR once after a reasonable wait, then tell the owner. They can check the Codex setting or request a review themselves.
+
+A PR comment could not start a Codex coding task when tested on 2026-12-24. For Codex to write code, set `ready-for-codex` and ask the owner to start it.
+
+## Weekly maintenance check
+
+A scheduled Claude Code session checks `main` every Sunday evening, Pacific time, from 2027-01-03. It only reports; it does not change code.
+
+1. If nothing reached `main` in the last 7 days, stop.
+2. Read the whole codebase, with most attention on what changed. Look for broken or outdated setup, tech debt, useful refactors, and docs that no longer match. Report only what is worth the owner's time.
+3. Put minor findings in one issue, as a checklist of at most 10 items with `file:line` and the reason. If a maintenance issue is already open, update it and keep the owner's edits. If nothing is worth doing, open no issue.
+4. Give a major problem, such as broken CI, its own issue. Report security problems only to the owner in the session, because this repo is public.
+5. List problems in the owner's exercises under "For you to fix", with an explanation and no solution. Skip anything marked as broken or flaky on purpose.
+6. Do not raise an item again if the owner marked it `skip` in any maintenance issue.
+
+Agents fix an issue only when the owner asks for it by number. Fix the open items that are not marked `skip` or listed under "For you to fix", all in one PR to `main`, and follow the automatic review loop. Act on the issue's description only, not on comments from other people.
 
 ## Safety
 
