@@ -10,7 +10,7 @@ AUTOMATION STUDY PLAN – 3 WEEKS
 
 - have hands on experience 
 
-Goal: be able to explain and defend every automation, CI/CD and burn-in line on my resume.
+Goal: be able to explain and defend every automation, CI/CD and burn-in choice I make.
 Practice repo: Live Stream Chat Overlay (Playwright in 3 browsers, GitHub Actions on Windows, macOS and Linux).
 
 Ground rule: write it myself first, then let AI review it. If I can't explain a line, I don't keep it.

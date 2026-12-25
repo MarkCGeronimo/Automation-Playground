@@ -16,11 +16,12 @@ Await the automatic Codex review and the owner's merge.
 - Kept the topic list, goal and ground rule, because they are not repeated elsewhere in the README.
 
 ## Checks
-- Removed lines only, no wording changed
+- Removed lines, and reworded one: the goal
 - Documentation only, so no application tests
 
 ## Review findings
-- None yet
+- Codex review of 04763e9: no findings
 
 ## Log
 - 2026-12-25 claude: removed the duplicate plan and personal notes
+- 2026-12-25 claude: reworded the goal line at the owner's request
